@@ -384,9 +384,12 @@
     const counts = tagCounts();
     if (!counts.size) { $tagList.innerHTML = '<li class="tag-empty">No tags yet…</li>'; return; }
 
+    const PIN = ['nostrdk','enogtyve','lightningpiggy','bitcoinrunners'];
     const sorted = [...counts.entries()].sort((a,b) => {
-      if (a[0] === 'nostrdk') return -1;
-      if (b[0] === 'nostrdk') return 1;
+      const ai = PIN.indexOf(a[0]), bi = PIN.indexOf(b[0]);
+      if (ai !== -1 && bi !== -1) return ai - bi;
+      if (ai !== -1) return -1;
+      if (bi !== -1) return 1;
       return b[1] - a[1];
     });
     $tagList.innerHTML = sorted.map(([tag, count]) => {
